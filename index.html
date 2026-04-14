@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipMaker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          boxShadow: {
+            soft: '0 18px 40px rgba(15, 23, 42, 0.10)',
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://upload-widget.cloudinary.com/latest/global/all.js"></script>
+  <style>
+    body {
+      font-feature-settings: 'liga' 1, 'calt' 1;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(18px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <main class="min-h-screen">
+    <header class="sticky top-0 z-30 border-b border-slate-200/70 bg-white/70 backdrop-blur-md shadow-sm">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+        <div class="flex items-center gap-4">
+          <div class="flex h-11 w-11 items-center justify-center rounded-3xl bg-slate-900 text-white shadow-soft">
+            <i data-lucide="film"></i>
+          </div>
+          <div>
+            <p class="text-sm font-semibold tracking-tight text-slate-900">ClipMaker</p>
+            <p class="text-xs text-slate-500">Viral moment discovery</p>
+          </div>
+        </div>
+        <nav class="hidden items-center gap-8 md:flex text-sm text-slate-600">
+          <a href="#hero" class="transition hover:text-slate-900">Início</a>
+          <a href="#workflow" class="transition hover:text-slate-900">Fluxo</a>
+          <a href="#status-section" class="transition hover:text-slate-900">Status</a>
+        </nav>
+      </div>
+    </header>
+
+    <section id="hero" class="mx-auto max-w-7xl px-6 py-24 sm:py-28">
+      <div class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        <div class="space-y-8">
+          <div class="inline-flex items-center gap-3 rounded-full bg-slate-100 px-4 py-2 text-sm text-slate-700 shadow-sm">
+            <i data-lucide="sparkles" class="h-4 w-4"></i>
+            <span>Design moderno + IA integrada</span>
+          </div>
+          <div class="space-y-6">
+            <h1 class="max-w-3xl text-5xl font-bold tracking-tight text-slate-900 sm:text-6xl">Transforme transcrições em cortes virais com um clique.</h1>
+            <p class="max-w-2xl text-lg text-slate-500 sm:text-xl">Colete, analise e gere o momento mais envolvente do seu vídeo usando Gemini e Cloudinary — tudo em uma interface fluida e premium.</p>
+          </div>
+          <div class="grid gap-4 sm:max-w-lg">
+            <div class="glass-card rounded-3xl p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-sm font-semibold uppercase tracking-tight text-slate-900">Passo 1</p>
+                  <p class="mt-2 text-base text-slate-500">Informe a sua chave Gemini para autorizar a análise.</p>
+                </div>
+                <i data-lucide="shield-check" class="h-6 w-6 text-slate-500"></i>
+              </div>
+            </div>
+            <div class="glass-card rounded-3xl p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-sm font-semibold uppercase tracking-tight text-slate-900">Passo 2</p>
+                  <p class="mt-2 text-base text-slate-500">Faça upload do vídeo e aguarde a transcrição ser processada.</p>
+                </div>
+                <i data-lucide="upload-cloud" class="h-6 w-6 text-slate-500"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div class="glass-card rounded-[32px] border border-slate-200/70 p-8 shadow-soft">
+            <div class="mb-6 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-xs uppercase tracking-[0.24em] text-slate-500">Configuração</p>
+                <h2 class="mt-2 text-2xl font-bold text-slate-900">Chave Gemini</h2>
+              </div>
+              <i data-lucide="key" class="h-6 w-6 text-slate-500"></i>
+            </div>
+            <label class="block text-sm font-medium text-slate-600">API Key</label>
+            <input id="apikey" type="text" placeholder="Digite sua chave Gemini" class="mt-3 w-full rounded-3xl border border-slate-200 bg-white/90 px-4 py-4 text-base text-slate-900 shadow-sm outline-none transition focus:border-slate-400 focus:ring-2 focus:ring-slate-200" />
+            <button id="upload_widget" class="mt-8 inline-flex w-full items-center justify-center gap-3 rounded-full bg-slate-900 px-6 py-4 text-base font-semibold text-white shadow-lg shadow-slate-900/10 transition duration-300 hover:shadow-xl hover:scale-[1.02] focus:outline-none focus:ring-4 focus:ring-slate-200">
+              <i data-lucide="upload" class="h-5 w-5"></i>
+              Abrir widget de upload
+            </button>
+            <div id="status" class="mt-6 rounded-3xl border border-slate-200 bg-slate-50 px-5 py-4 text-base text-slate-600 shadow-sm transition duration-200">
+              Aguardando upload...
+            </div>
+          </div>
+
+          <div class="glass-card rounded-[32px] border border-slate-200/70 p-8 shadow-soft">
+            <div class="flex items-center gap-4">
+              <div class="flex h-14 w-14 items-center justify-center rounded-3xl bg-slate-100 text-slate-800">
+                <i data-lucide="video" class="h-6 w-6"></i>
+              </div>
+              <div>
+                <p class="text-sm font-semibold tracking-tight text-slate-900">Preview</p>
+                <p class="text-sm text-slate-500">Vídeo gerado será exibido aqui.</p>
+              </div>
+            </div>
+            <div class="mt-6 overflow-hidden rounded-3xl border border-slate-200 bg-slate-950/5">
+              <video id="video" class="h-[220px] w-full bg-slate-950/5 object-cover" controls muted playsinline></video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="mx-auto max-w-7xl px-6 py-24 sm:py-28">
+      <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+        <div class="space-y-6">
+          <p class="text-sm font-semibold uppercase tracking-[0.32em] text-slate-500">Fluxo robusto</p>
+          <h2 class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">Um painel pensado para cada etapa do processo.</h2>
+          <p class="max-w-2xl text-lg text-slate-500">Espaços amplos, tipografia neutra e cards com profundidade leve para garantir foco e clareza.</p>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2">
+          <article class="glass-card rounded-3xl border border-slate-200/70 p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-700">
+              <i data-lucide="cpu" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-slate-900">Inteligência contextual</h3>
+            <p class="mt-3 text-slate-500">O Gemini analisa a transcrição e devolve o tempo ideal do momento viral.</p>
+          </article>
+          <article class="glass-card rounded-3xl border border-slate-200/70 p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-700">
+              <i data-lucide="layers" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-slate-900">Design fluido</h3>
+            <p class="mt-3 text-slate-500">Microinterações suaves e espaçamento generoso deixam a experiência leve e profissional.</p>
+          </article>
+          <article class="glass-card rounded-3xl border border-slate-200/70 p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:col-span-2">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-700">
+              <i data-lucide="trending-up" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-slate-900">Foco na performance</h3>
+            <p class="mt-3 text-slate-500">O layout funciona de forma responsiva do iPhone SE até telas 4K sem perder elegância.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      const el = {
+        apiKey: document.getElementById('apikey'),
+        button: document.getElementById('upload_widget'),
+        status: document.getElementById('status'),
+        video: document.getElementById('video'),
+      };
+
+      const app = {
+        transcriptionURL: '',
+        public_id: '',
+        setStatus(message, type = 'info') {
+          el.status.textContent = message;
+          el.status.classList.toggle('text-rose-600', type === 'error');
+          el.status.classList.toggle('text-slate-600', type !== 'error');
+          if (type === 'error') {
+            el.status.classList.add('font-semibold');
+          } else {
+            el.status.classList.remove('font-semibold');
+          }
+        },
+        waitForTranscription() {
+          return new Promise((resolve) => {
+            let attempts = 0;
+            const maxAttempts = 30;
+            const poll = () => {
+              if (attempts >= maxAttempts) {
+                this.setStatus('Falha: transcrição não disponível após várias tentativas.', 'error');
+                resolve(false);
+                return;
+              }
+              const timestamp = Math.floor(Date.now() / 1000);
+              const url = `https://res.cloudinary.com/${config.cloudName}/raw/upload/v${timestamp}/${this.public_id}.transcript`;
+              this.setStatus(`Buscando transcrição... (${attempts + 1}/${maxAttempts})`);
+              fetch(url)
+                .then((response) => {
+                  if (response.ok) {
+                    this.transcriptionURL = url;
+                    this.setStatus('Transcrição pronta.');
+                    resolve(true);
+                  } else {
+                    attempts += 1;
+                    setTimeout(poll, 1000);
+                  }
+                })
+                .catch(() => {
+                  attempts += 1;
+                  this.setStatus('Erro ao buscar transcrição. Tentando novamente...', 'error');
+                  setTimeout(poll, 1000);
+                });
+            };
+            poll();
+          });
+        },
+        async getTranscription() {
+          const response = await fetch(this.transcriptionURL);
+          return response.text();
+        },
+        async getViralMoment() {
+          if (!el.apiKey.value?.trim()) {
+            throw new Error('Gemini API key is required.');
+          }
+          const transcription = await this.getTranscription();
+          const model = 'gemini-3-flash-preview';
+          const endpointGemini = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+          const prompt = `Role: You are a professional video editor specializing in viral content.\nTask: Analyze the transcription below and identify the most engaging, funny, or surprising segment.\nConstraints:\n1. Duration: Minimum 30 seconds, Maximum 60 seconds.\n2. Format: Return ONLY the start and end string for Cloudinary. Format: so_<start_seconds>,eo_<end_seconds>\n3. Examples: "so_10,eo_20" or "so_12.5,eo_45.2"\n4. CRITICAL: Do not use markdown, do not use quotes, do not explain. Return ONLY the raw string.\n\nTranscription:\n${transcription}`;
+          const headers = {
+            'x-goog-api-key': el.apiKey.value.trim(),
+            'Content-Type': 'application/json',
+          };
+          const contents = [{ parts: [{ text: prompt }] }];
+          const maxAttempts = 3;
+          let attempt = 0;
+          let lastError = null;
+          while (attempt < maxAttempts) {
+            attempt += 1;
+            this.setStatus(`Consultando Gemini... tentativa ${attempt}/${maxAttempts}`);
+            try {
+              const response = await fetch(endpointGemini, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({ contents }),
+              });
+              if (!response.ok) {
+                const body = await response.text();
+                throw new Error(`Gemini response ${response.status}: ${body}`);
+              }
+              const data = await response.json();
+              const rawText = data.candidates[0].content.parts[0].text.trim();
+              this.setStatus('Gemini respondeu com sucesso.');
+              return rawText;
+            } catch (error) {
+              lastError = error;
+              if (attempt >= maxAttempts) {
+                this.setStatus('Erro: falha na conexão com Gemini após várias tentativas.', 'error');
+                throw lastError;
+              }
+              this.setStatus(`Erro na tentativa ${attempt}. Repetindo em ${attempt} segundo(s)...`, 'error');
+              await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
+            }
+          }
+        },
+      };
+
+      const config = {
+        cloudName: 'dhmonzxdd',
+        uploadPreset: 'upload_nlw',
+      };
+
+      const widget = cloudinary.createUploadWidget(config, async (error, result) => {
+        if (!error && result.event === 'success') {
+          app.public_id = result.info.public_id;
+          app.setStatus('Upload concluído. Aguardando transcrição...');
+          try {
+            const ready = await app.waitForTranscription();
+            if (!ready) {
+              throw new Error('Erro ao buscar a transcrição');
+            }
+            const viralMoment = await app.getViralMoment();
+            const viralMomentURL = `https://res.cloudinary.com/${config.cloudName}/video/upload/${viralMoment}/${app.public_id}.mp4`;
+            el.video.src = viralMomentURL;
+            app.setStatus('Momento viral identificado com sucesso.');
+          } catch (fetchError) {
+            app.setStatus('Erro no processo de geração do momento viral. Veja console para detalhes.', 'error');
+            console.log(fetchError);
+          }
+        }
+      });
+
+      el.button.addEventListener('click', () => {
+        if (!el.apiKey.value?.trim()) {
+          app.setStatus('Por favor, insira a chave de API do Gemini antes de fazer upload.', 'error');
+          el.apiKey.focus();
+          return;
+        }
+        widget.open();
+      });
+
+      gsap.from('#hero h1, #hero p, #hero .glass-card', {
+        opacity: 0,
+        y: 30,
+        stagger: 0.12,
+        duration: 0.9,
+        ease: 'power3.out',
+      });
+      gsap.from('#workflow article', {
+        opacity: 0,
+        y: 20,
+        stagger: 0.12,
+        duration: 0.8,
+        ease: 'power3.out',
+      });
+    });
+  </script>
+</body>
+</html>
